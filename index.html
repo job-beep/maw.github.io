@@ -3,37 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAW - Move Active Way Group | Photocopy & Advertising</title>
+    <title>MAW - Move Active Way Group | Photocopy & Repair</title>
     
     <!-- Tailwind CSS (Framework) -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Noto Sans Myanmar for Body Text, Montserrat for Headings/Branding -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+Myanmar:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Google Fonts (Padauk for Myanmar, Montserrat for Headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- **************************************************************************
-       CSS STYLES (ပုံမှန်အားဖြင့် style.css ဖိုင်အဖြစ် သီးသန့်ခွဲထုတ်နိုင်သည်)
+       CSS STYLES
        ************************************************************************** -->
     <style>
-        /* Base Styles: Noto Sans Myanmar for primary readability */
+        /* Base Styles */
         body {
-            font-family: 'Noto Sans Myanmar', 'Roboto', sans-serif;
+            font-family: 'Padauk', sans-serif; /* Default Burmese font */
             background-color: #f8fafc;
             color: #334155;
             overflow-x: hidden;
-            font-size: 16px; /* Ensure good base readability */
         }
 
-        /* Headings & Brand Font: Montserrat for impact and modern look */
         h1, h2, h3, h4, h5, h6, .brand-font {
-            font-family: 'Montserrat', 'Noto Sans Myanmar', sans-serif;
-            letter-spacing: -0.5px; /* Adjust spacing for style */
+            font-family: 'Montserrat', sans-serif; /* Headings and modern text */
         }
-        
-        /* --- Custom Logo Styles based on Image --- (No Change) */
+
+        /* Custom Logo Styles (MAW) */
         .maw-logo-container {
             display: flex;
             align-items: center;
@@ -67,7 +64,6 @@
         .letter-a { color: #dc2626; /* Red */ position: relative; }
         .letter-w { color: #1e40af; /* Deep Blue */ }
         
-        /* The dot inside A */
         .letter-a::after {
             content: '';
             position: absolute;
@@ -80,9 +76,9 @@
             border-radius: 50%;
         }
 
-        /* --- Page Transitions & Animations --- */
+        /* Page Transitions & Animations */
         .page-section {
-            display: none; /* Hidden by default, JS will toggle */
+            display: none; 
             animation: fadeInPage 0.5s ease-in-out;
         }
 
@@ -106,26 +102,6 @@
             transform: translateY(0);
         }
 
-        /* Hover Effects */
-        .nav-link {
-            position: relative;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: #1e40af;
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
         .service-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -133,11 +109,6 @@
         .service-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        /* Pricing Table Styles */
-        .pricing-row:nth-child(even) {
-            background-color: #f1f5f9;
         }
 
         /* Mobile Menu Animation */
@@ -149,6 +120,27 @@
         #mobile-menu.open {
             max-height: 300px;
         }
+        
+        /* Image Fallback Styling */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-fallback {
+            background-color: #e2e8f0;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-size: 14px;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            text-align: center;
+        }
     </style>
 
     <script>
@@ -159,6 +151,7 @@
                         mawBlue: '#1e40af',
                         mawRed: '#dc2626',
                         mawDark: '#0f172a',
+                        mawGreen: '#16a34a',
                     }
                 }
             }
@@ -187,10 +180,10 @@
 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <button onclick="navigateTo('home')" class="nav-link text-gray-700 hover:text-mawBlue font-bold transition">ပင်မစာမျက်နှာ</button>
-                    <button onclick="navigateTo('services')" class="nav-link text-gray-700 hover:text-mawBlue font-bold transition">ဝန်ဆောင်မှုများ</button>
-                    <button onclick="navigateTo('pricing')" class="nav-link text-gray-700 hover:text-mawBlue font-bold transition">ဈေးနှုန်း</button>
-                    <button onclick="navigateTo('about')" class="nav-link text-gray-700 hover:text-mawBlue font-bold transition">ဆိုင်အကြောင်း</button>
+                    <button onclick="navigateTo('home')" class="text-gray-700 hover:text-mawBlue font-bold transition">ပင်မစာမျက်နှာ</button>
+                    <button onclick="navigateTo('services')" class="text-gray-700 hover:text-mawBlue font-bold transition">ဝန်ဆောင်မှုများ</button>
+                    <button onclick="navigateTo('pricing')" class="text-gray-700 hover:text-mawBlue font-bold transition">ဈေးနှုန်း</button>
+                    <button onclick="navigateTo('about')" class="text-gray-700 hover:text-mawBlue font-bold transition">ဆိုင်အကြောင်း</button>
                     <button onclick="navigateTo('contact')" class="bg-mawBlue text-white px-5 py-2.5 rounded-full hover:bg-blue-800 transition font-bold shadow-md flex items-center gap-2">
                         <i data-lucide="phone-call" class="w-4 h-4"></i> ဆက်သွယ်ရန်
                     </button>
@@ -228,27 +221,31 @@
         <div id="home-page" class="page-section active">
             <!-- Hero Section -->
             <section class="relative bg-mawDark text-white overflow-hidden">
-                <div class="absolute inset-0 opacity-30">
-                    <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Printing Service" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-r from-mawDark to-transparent"></div>
+                <div class="absolute inset-0 opacity-40">
+                    <!-- Placeholder Image for Hero Section -->
+                    <img src="https://placehold.co/1920x1080/0f172a/ffffff?text=Professional+Office+Tech" 
+                         alt="" 
+                         class="w-full h-full object-cover" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0f172a/ffffff?text=Image+Unavailable';">
+                    <div class="absolute inset-0 bg-gradient-to-r from-mawDark/80 to-transparent"></div>
                 </div>
                 
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 relative z-10">
                     <div class="md:w-2/3 fade-up visible">
-                        <div class="inline-block bg-mawRed text-white px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">Professional Services</div>
+                        <div class="inline-block bg-mawRed text-white px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">နည်းပညာနှင့် စာရွက်စာတမ်း ဝန်ဆောင်မှု</div>
                         <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                            <span class="text-mawBlue bg-white px-2">MAW</span> <br>
-                            မိတ္တူ နှင့် ကြော်ငြာလုပ်ငန်း
+                            <span class="text-mawBlue bg-white px-2 rounded-lg">MAW</span> <br>
+                            ကွန်ပြူတာ၊ ပရင်တာ ပြုပြင်ရေးနှင့် မိတ္တူလုပ်ငန်း
                         </h1>
-                        <p class="text-xl text-gray-300 mb-8 leading-relaxed max-w-xl">
-                            Move Active Way Group မှ လူကြီးမင်းတို့၏ ရုံးလုပ်ငန်းသုံး စာရွက်စာတမ်းကိစ္စများနှင့် ကြော်ငြာဒီဇိုင်းများကို တိကျ၊ မြန်ဆန်၊ မှန်ကန်စွာ ဝန်ဆောင်မှုပေးနေပါသည်။
+                        <p class="text-xl text-gray-200 mb-8 leading-relaxed max-w-xl">
+                            သင့်ရဲ့ ရုံးလုပ်ငန်းသုံး စက်ပစ္စည်းများအတွက် ကျွမ်းကျင်သော ပြုပြင်ထိန်းသိမ်းမှုနှင့် အရည်အသွေးမြင့် မိတ္တူဝန်ဆောင်မှုများကို အာမခံချက်ဖြင့် ရယူလိုက်ပါ။
                         </p>
                         <div class="flex flex-col sm:flex-row gap-4">
-                            <button onclick="navigateTo('services')" class="bg-mawBlue hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                            <button onclick="navigateTo('services')" class="bg-mawBlue hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-xl transform hover:-translate-y-1 flex justify-center items-center gap-2">
                                 ဝန်ဆောင်မှုများ ကြည့်ရန် <i data-lucide="arrow-right"></i>
                             </button>
                             <button onclick="navigateTo('contact')" class="bg-transparent border-2 border-white hover:bg-white hover:text-mawDark text-white px-8 py-4 rounded-lg font-bold text-lg transition flex justify-center items-center gap-2">
-                                ဆက်သွယ်ရန်
+                                အခမဲ့ အကြံဉာဏ်ရယူရန်
                             </button>
                         </div>
                     </div>
@@ -259,29 +256,29 @@
             <section class="py-16 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 -mt-24 relative z-20">
-                        <!-- Feature 1 -->
+                        <!-- Feature 1: Repair Speed -->
                         <div class="bg-white p-8 rounded-xl shadow-xl border-t-4 border-mawBlue text-center service-card fade-up">
                             <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-mawBlue">
-                                <i data-lucide="printer" class="w-8 h-8"></i>
+                                <i data-lucide="check-circle" class="w-8 h-8"></i>
                             </div>
-                            <h3 class="text-xl font-bold mb-2">ကြည်လင်ပြတ်သားမှု</h3>
-                            <p class="text-gray-600">နောက်ဆုံးပေါ် စက်ကြီးများအသုံးပြုထားသဖြင့် အရည်အသွေးမြင့်မားသော မိတ္တူများကို ရရှိနိုင်ပါသည်။</p>
+                            <h3 class="text-xl font-bold mb-2">တိကျသော စစ်ဆေးမှု</h3>
+                            <p class="text-gray-600">ဆိုင်ဝန်ထမ်းများမှ အမှားအယွင်းမရှိ စနစ်တကျ စစ်ဆေးပေးပါသည်။</p>
                         </div>
-                        <!-- Feature 2 -->
+                        <!-- Feature 2: Quality Copy -->
                         <div class="bg-white p-8 rounded-xl shadow-xl border-t-4 border-mawRed text-center service-card fade-up">
                             <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-mawRed">
-                                <i data-lucide="clock" class="w-8 h-8"></i>
+                                <i data-lucide="zap" class="w-8 h-8"></i>
                             </div>
-                            <h3 class="text-xl font-bold mb-2">မြန်ဆန်တိကျမှု</h3>
-                            <p class="text-gray-600">ကျွမ်းကျင်ဝန်ထမ်းများမှ ဆောင်ရွက်ပေးသောကြောင့် အချိန်ကုန်သက်သာပြီး တိကျမှန်ကန်မှုရှိပါသည်။</p>
+                            <h3 class="text-xl font-bold mb-2">အမြန်ဆုံး ဝန်ဆောင်မှု</h3>
+                            <p class="text-gray-600">မိတ္တူကူးခြင်းနှင့် အရေးပေါ် ပြုပြင်မှုများကို အချိန်တိုအတွင်း ပြီးစီးအောင် ဆောင်ရွက်ပေးပါသည်။</p>
                         </div>
-                        <!-- Feature 3 -->
+                        <!-- Feature 3: Pricing -->
                         <div class="bg-white p-8 rounded-xl shadow-xl border-t-4 border-mawBlue text-center service-card fade-up">
                             <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-mawBlue">
-                                <i data-lucide="dollar-sign" class="w-8 h-8"></i>
+                                <i data-lucide="award" class="w-8 h-8"></i>
                             </div>
-                            <h3 class="text-xl font-bold mb-2">သင့်တင့်သောဈေးနှုန်း</h3>
-                            <p class="text-gray-600">ကျောင်းသား/သူများနှင့် ရုံးလုပ်ငန်းများအတွက် အထူးဈေးနှုန်းများဖြင့် ဝန်ဆောင်မှုပေးနေပါသည်။</p>
+                            <h3 class="text-xl font-bold mb-2">ပြုပြင်မှု အာမခံ</h3>
+                            <p class="text-gray-600">လဲလှယ်ခဲ့သော အပိုပစ္စည်းများနှင့် ပြုပြင်မှုများအတွက် သတ်မှတ်ကာလအတွင်း အာမခံပေးပါသည်။</p>
                         </div>
                     </div>
                 </div>
@@ -295,111 +292,154 @@
             <section class="bg-gray-100 py-16">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center mb-16">
-                        <h2 class="text-4xl font-bold text-mawDark mb-4 fade-up">လုပ်ငန်းဝန်ဆောင်မှုများ</h2>
-                        <div class="w-24 h-1.5 bg-mawRed mx-auto rounded-full fade-up"></div>
-                        <p class="mt-4 text-gray-600 max-w-2xl mx-auto fade-up">MAW Group တွင် ရရှိနိုင်သော ဝန်ဆောင်မှုအမျိုးအစားများကို အောက်ပါအတိုင်း လေ့လာနိုင်ပါသည်။ တစ်နေရာတည်းတွင် အစုံအလင်ရရှိနိုင်ပါသည်။</p>
+                        <h2 class="text-4xl font-bold text-mawDark mb-4">ကျွန်ုပ်တို့၏ အထူးပြု ဝန်ဆောင်မှုများ</h2>
+                        <div class="w-24 h-1.5 bg-mawRed mx-auto rounded-full"></div>
+                        <p class="mt-4 text-gray-600 max-w-2xl mx-auto">နည်းပညာနှင့် စာရွက်စာတမ်းလုပ်ငန်းအတွက် လိုအပ်သော ဝန်ဆောင်မှုနှစ်မျိုးကို ကဏ္ဍခွဲ၍ တိကျစွာ ပေးပါသည်။</p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        
-                        <!-- Photocopy Service -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1542762924-f259dc83783f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Photocopy" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <!-- --- 1. REPAIR & MAINTENANCE SERVICES --- -->
+                    <div class="bg-white p-6 md:p-10 rounded-xl shadow-2xl mb-16 fade-up">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="bg-mawGreen/10 p-4 rounded-lg">
+                                <i data-lucide="laptop-2" class="w-10 h-10 text-mawGreen"></i>
                             </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="copy" class="text-mawBlue"></i> မိတ္တူကူးခြင်း
-                                </h3>
-                                <p class="text-gray-600 mb-4">A4, A3, Legal Size များကို အဖြူအမည်း၊ အရောင်စုံ (Colour Photocopy) များဖြင့် ကူးယူပေးပါသည်။</p>
-                                <ul class="text-sm text-gray-500 space-y-2 mb-4">
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Double Sided Print</li>
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> ID Card Copy Mode</li>
-                                </ul>
-                            </div>
+                            <h3 class="text-3xl font-bold text-mawGreen">ကွန်ပြူတာနှင့် ပရင်တာ ပြုပြင်ထိန်းသိမ်းရေး</h3>
                         </div>
 
-                        <!-- Typing Service -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Typing" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <!-- Repair Card 1: Printer Repair -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Printer Repair -->
+                                    <img src="https://placehold.co/400x250/16a34a/ffffff?text=Printer+Repair" 
+                                         alt="" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/16a34a/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="printer-check" class="text-mawGreen w-5 h-5"></i> ပရင်တာ ပြုပြင်ခြင်း
+                                    </h4>
+                                    <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+                                        <li>Inkjet/Laser Printer ပြုပြင်ခြင်း</li>
+                                        <li>Head Cleaning နှင့် စက္ကူဆွဲအား ပြဿနာ</li>
+                                        <li>Ink Tank / Toner ပြန်ဖြည့်ခြင်း</li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="keyboard" class="text-mawBlue"></i> စာစီစာရိုက်
-                                </h3>
-                                <p class="text-gray-600 mb-4">မြန်မာ၊ အင်္ဂလိပ် စာများကို သတ်ပုံမှန်ကန်စွာ ရိုက်နှိပ်ပေးခြင်း။ ဇယားများ၊ ဖော်မြူလာများ ထည့်သွင်းပေးခြင်း။</p>
-                                <ul class="text-sm text-gray-500 space-y-2 mb-4">
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Unicode/Zawgyi Support</li>
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Excel Data Entry</li>
-                                </ul>
+
+                            <!-- Repair Card 2: Hardware Repair -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Hardware Repair -->
+                                    <img src="https://placehold.co/400x250/0f172a/ffffff?text=Hardware+Maintenance" 
+                                         alt="[Image of Computer Hardware Components]" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/0f172a/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="cpu" class="text-mawGreen w-5 h-5"></i> Hardware ပြုပြင်ခြင်း
+                                    </h4>
+                                    <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+                                        <li>Motherboard နှင့် Power Supply ပြုပြင်ခြင်း</li>
+                                        <li>Laptop Screen / Keypad လဲလှယ်ခြင်း</li>
+                                        <li>HDD / SSD အသစ်လဲခြင်းနှင့် Data ကူးပြောင်းခြင်း</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Repair Card 3: Software & Network -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Software & Network -->
+                                    <img src="https://placehold.co/400x250/1e40af/ffffff?text=OS+Installation+%26+Security" 
+                                         alt="" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/1e40af/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="shield" class="text-mawGreen w-5 h-5"></i> Software & Network
+                                    </h4>
+                                    <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+                                        <li>Windows (OS) နှင့် Driver များ Install လုပ်ခြင်း</li>
+                                        <li>Virus / Malware ဖယ်ရှားခြင်း</li>
+                                        <li>ပျက်စီးသွားသော Data များ ပြန်လည်ရယူခြင်း (Recovery)</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- Binding Service -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Binding" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="book-open" class="text-mawBlue"></i> စာအုပ်ချုပ်လုပ်ငန်း
-                                </h3>
-                                <p class="text-gray-600 mb-4">Thesis စာအုပ်များ၊ မှတ်တမ်းစာအုပ်များကို ခိုင်ခန့်သပ်ရပ်စွာ ချုပ်လုပ်ပေးပါသည်။</p>
-                                <ul class="text-sm text-gray-500 space-y-2 mb-4">
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Spiral Binding</li>
-                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Hard Cover (အဖုံးမာ)</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Vinyl & Design -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1626785774573-4b799312c95d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Design" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="palette" class="text-mawBlue"></i> ဒီဇိုင်းနှင့် ဗီနိုင်း
-                                </h3>
-                                <p class="text-gray-600 mb-4">ဆိုင်ဆိုင်းဘုတ်၊ ကြော်ငြာပိုစတာ (Vinyl)၊ လိပ်စာကတ် (Name Card) များကို စိတ်တိုင်းကျ ဒီဇိုင်းဆွဲပေးသည်။</p>
-                            </div>
-                        </div>
-
-                        <!-- Lamination -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Lamination" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="layers" class="text-mawBlue"></i> ပလပ်စတစ်လောင်းခြင်း
-                                </h3>
-                                <p class="text-gray-600 mb-4">မှတ်ပုံတင်၊ ယာဉ်မောင်းလိုင်စင် နှင့် အရေးကြီးစာရွက်စာတမ်းများကို ရေရှည်ခံအောင် ပလပ်စတစ်လောင်းပေးသည်။</p>
-                            </div>
-                        </div>
-
-                        <!-- Online Services -->
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group service-card fade-up">
-                            <div class="h-48 overflow-hidden">
-                                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Online" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
-                                    <i data-lucide="globe" class="text-mawBlue"></i> Online ဝန်ဆောင်မှု
-                                </h3>
-                                <p class="text-gray-600 mb-4">Email ပေးပို့ခြင်း၊ Application Form တင်ပေးခြင်း၊ Viber မှ Print ထုတ်ပေးခြင်းများ ဆောင်ရွက်ပေးသည်။</p>
-                            </div>
-                        </div>
-
                     </div>
-                    
-                    <!-- Call to Action -->
-                    <div class="mt-16 text-center fade-up">
-                        <p class="text-xl mb-6">လူကြီးမင်းတို့၏ လုပ်ငန်းလိုအပ်ချက်များအတွက် ယခုပဲ ဆက်သွယ်လိုက်ပါ။</p>
-                        <button onclick="navigateTo('contact')" class="bg-mawRed text-white px-8 py-3 rounded-lg font-bold hover:bg-red-700 transition shadow-lg">
-                            ဆက်သွယ်ရန် နှိပ်ပါ
-                        </button>
+
+                    <!-- --- 2. COPY & DOCUMENT SERVICES --- -->
+                    <div class="bg-white p-6 md:p-10 rounded-xl shadow-2xl fade-up">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="bg-mawBlue/10 p-4 rounded-lg">
+                                <i data-lucide="copy-check" class="w-10 h-10 text-mawBlue"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-mawBlue">မိတ္တူနှင့် စာရွက်စာတမ်းလုပ်ငန်း</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            
+                            <!-- Copy Service 1 -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Copy/Print -->
+                                    <img src="https://placehold.co/400x250/1e40af/ffffff?text=Photocopy+Service" 
+                                         alt="[Image of Photocopy Machine]" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/1e40af/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="printer" class="text-mawBlue w-5 h-5"></i> မိတ္တူကူးခြင်းနှင့် Print ထုတ်ခြင်း
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">
+                                        A4, A3 အရွယ်အစားများကို အဖြူအမည်းနှင့် ကာလာ အရည်အသွေးမြင့်စက်များဖြင့် တိကျရှင်းလင်းစွာ ဝန်ဆောင်မှုပေးသည်။
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Copy Service 2 -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Typing -->
+                                    <img src="https://placehold.co/400x250/dc2626/ffffff?text=Typing+and+Document+Creation" 
+                                         alt="[Image of Typing on Keyboard]" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/dc2626/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="keyboard" class="text-mawBlue w-5 h-5"></i> စာစီစာရိုက် (Typing Service)
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">
+                                        အင်္ဂလိပ်စာနှင့် မြန်မာစာ (Unicode/Zawgyi) စာစီစာရိုက်ခြင်း၊ စာအုပ်ဒီဇိုင်းဖော်ခြင်း (Layout Design) ဝန်ဆောင်မှုများ။
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Copy Service 3 -->
+                            <div class="bg-gray-50 rounded-lg overflow-hidden border border-gray-200 service-card">
+                                <div class="image-container h-40">
+                                    <!-- Placeholder Image for Binding -->
+                                    <img src="https://placehold.co/400x250/0f172a/ffffff?text=Book+Binding+%26+Lamination" 
+                                         alt="[Image of Book Binding]" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/400x250/0f172a/ffffff?text=Image+Not+Found';">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="text-xl font-bold text-mawDark mb-2 flex items-center gap-2">
+                                        <i data-lucide="book-open" class="text-mawBlue w-5 h-5"></i> စာအုပ်ချုပ်ခြင်း & Lamination
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">
+                                        Spiral၊ Tape၊ Hard Cover ချုပ်ခြင်းများ၊ စာရွက်စာတမ်းများ ပလပ်စတစ်လောင်းခြင်း (Lamination) ကို အကောင်းဆုံး အရည်အသွေးဖြင့် ဆောင်ရွက်ပေးသည်။
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -412,66 +452,66 @@
             <section class="py-16 bg-white">
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center mb-12">
-                        <span class="text-mawBlue font-bold tracking-wider uppercase fade-up">Transparent Pricing</span>
-                        <h2 class="text-4xl font-bold text-mawDark mt-2 fade-up">ဝန်ဆောင်မှု ဈေးနှုန်းများ</h2>
-                        <p class="text-gray-500 mt-4 fade-up">ဈေးနှုန်းများမှာ စက္ကူဈေးကွက်ပေါက်ဈေးအပေါ်မူတည်၍ အနည်းငယ်ပြောင်းလဲမှုရှိနိုင်ပါသည်။</p>
+                        <span class="text-mawBlue font-bold tracking-wider uppercase">Value for Money</span>
+                        <h2 class="text-4xl font-bold text-mawDark mt-2">ဝန်ဆောင်မှု ဈေးနှုန်းများ</h2>
+                        <p class="text-gray-500 mt-4">ကျွန်ုပ်တို့၏ ဝန်ဆောင်ခ နှုန်းထားများကို ဤနေရာတွင် လေ့လာနိုင်ပါသည်။</p>
                     </div>
 
-                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden fade-up">
-                        <div class="bg-mawDark text-white p-4 text-center">
-                            <h3 class="font-bold text-xl">မိတ္တူ နှင့် စာစီစာရိုက် နှုန်းထားများ</h3>
+                    <div class="space-y-8">
+                        <!-- Pricing Table 1: Copy/Print -->
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden fade-up">
+                            <div class="bg-mawDark text-white p-4 text-center">
+                                <h3 class="font-bold text-xl">စာရွက်စာတမ်းလုပ်ငန်း နှုန်းထားများ</h3>
+                            </div>
+                            <div class="p-6">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b-2 border-gray-200">
+                                            <th class="py-3 px-4 text-gray-700 font-bold w-2/3">အမျိုးအစား</th>
+                                            <th class="py-3 px-4 text-mawBlue font-bold w-1/3 text-right">နှုန်းထား (ကျပ်)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">A4 မိတ္တူ (တစ်မျက်နှာ)</td><td class="py-3 px-4 text-right font-bold">၃၀၀ ကျပ် မှစ၍</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">A4 ကာလာ မိတ္တူ (ပုံမှန်)</td><td class="py-3 px-4 text-right font-bold">၄၀၀ ကျပ် မှစ၍</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">A4 စာစီစာရိုက် (၁ မျက်နှာ)</td><td class="py-3 px-4 text-right font-bold">၈၀၀ - ၁,၂၀၀ ကျပ်</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">A4 ပလပ်စတစ်လောင်း</td><td class="py-3 px-4 text-right font-bold">၁၅၀၀ ကျပ်</td></tr>
+                                        <tr class="pricing-row"><td class="py-3 px-4">Spiral Binding (စာအုပ်အရွယ်အစားပေါ်မူတည်၍)</td><td class="py-3 px-4 text-right font-bold">၂,၀၀၀ ကျပ် မှစ၍</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                        <div class="p-6">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b-2 border-gray-200">
-                                        <th class="py-4 px-4 text-gray-700 font-bold w-2/3">အမျိုးအစား</th>
-                                        <th class="py-4 px-4 text-mawBlue font-bold w-1/3 text-right">နှုန်းထား (ကျပ်)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">A4 မိတ္တူ (တစ်မျက်နှာ) - ၇၀ ဂရမ်</td>
-                                        <td class="py-4 px-4 text-right font-bold">၅၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">A4 မိတ္တူ (ရှေ့နောက်) - ၇၀ ဂရမ်</td>
-                                        <td class="py-4 px-4 text-right font-bold">၁၀၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">A4 မိတ္တူ (တစ်မျက်နှာ) - ၈၀ ဂရမ် (Double A)</td>
-                                        <td class="py-4 px-4 text-right font-bold">၁၀၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">Computer စာစီ (မြန်မာ/အင်္ဂလိပ်) - ၁ မျက်နှာ</td>
-                                        <td class="py-4 px-4 text-right font-bold">၁,၀၀၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">ဘွဲ့စာတမ်း စာအုပ်ချုပ် (Tape Binding)</td>
-                                        <td class="py-4 px-4 text-right font-bold">၁,၅၀၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">Spiral Binding (ကွင်းထိုး)</td>
-                                        <td class="py-4 px-4 text-right font-bold">၂,၀၀၀ ကျပ် မှစ၍</td>
-                                    </tr>
-                                    <tr class="pricing-row border-b border-gray-100">
-                                        <td class="py-4 px-4">A4 ပလပ်စတစ်လောင်း</td>
-                                        <td class="py-4 px-4 text-right font-bold">၅၀၀ ကျပ်</td>
-                                    </tr>
-                                    <tr class="pricing-row">
-                                        <td class="py-4 px-4">မှတ်ပုံတင် ပလပ်စတစ်လောင်း</td>
-                                        <td class="py-4 px-4 text-right font-bold">၃၀၀ ကျပ်</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+
+                        <!-- Pricing Table 2: Repair -->
+                        <div class="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden fade-up">
+                            <div class="bg-mawGreen text-white p-4 text-center">
+                                <h3 class="font-bold text-xl">ကွန်ပြူတာနှင့် ပရင်တာ ပြုပြင်ခ (Estimate)</h3>
+                            </div>
+                            <div class="p-6">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b-2 border-gray-200">
+                                            <th class="py-3 px-4 text-gray-700 font-bold w-2/3">ပြုပြင်ခြင်း အမျိုးအစား</th>
+                                            <th class="py-3 px-4 text-mawGreen font-bold w-1/3 text-right">ဝန်ဆောင်ခ (ကျပ်)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">Windows (OS) ပြန်လည်တင်ခြင်းနှင့် Driver ထည့်ခြင်း</td><td class="py-3 px-4 text-right font-bold">၈,၀၀၀ - ၁၅,၀၀၀</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">Virus/Spyware ရှင်းလင်းခြင်း</td><td class="py-3 px-4 text-right font-bold">၅,၀၀၀ - ၁၀,၀၀၀</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">ပရင်တာ Troubleshooting (စစ်ဆေးခ)</td><td class="py-3 px-4 text-right font-bold">၁၅,၀၀၀ ကျပ်</td></tr>
+                                        <tr class="pricing-row border-b border-gray-100"><td class="py-3 px-4">Printer Head Cleaning (Depth Service)</td><td class="py-3 px-4 text-right font-bold">၁၅,၀၀၀ ကျပ် မှစ၍</td></tr>
+                                        <tr class="pricing-row"><td class="py-3 px-4">Hardware (Motherboard/PSU) ပြုပြင်ခြင်း</td><td class="py-3 px-4 text-right font-bold">ဈေးနှုန်းညှိနှိုင်း</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mt-8 bg-blue-50 border-l-4 border-mawBlue p-4 rounded text-sm text-blue-800 flex items-start gap-3 fade-up">
-                        <i data-lucide="info" class="flex-shrink-0 mt-0.5"></i>
+                    <div class="mt-8 bg-mawRed/10 border-l-4 border-mawRed p-4 rounded text-sm text-mawDark flex items-start gap-3 fade-up">
+                        <i data-lucide="alert-triangle" class="flex-shrink-0 mt-0.5 w-5 h-5 text-mawRed"></i>
                         <div>
-                            <p class="font-bold">အထူးမှတ်ချက်</p>
-                            <p>အရေအတွက် များပြားသော (Volume Print) လုပ်ငန်းများအတွက် အထူးဈေးနှုန်း သီးသန့်ရှိပါသည်။ ကျောင်းသား/ကျောင်းသူများအတွက် ကျောင်းကတ်ပြ၍ လျှော့ဈေးရယူနိုင်ပါသည်။</p>
+                            <p class="font-bold">အရေးကြီးသည်</p>
+                            <p>ပြုပြင်ခနှုန်းထားများသည် ပြဿနာ၏ ရှုပ်ထွေးမှုနှင့် လဲလှယ်ရမည့် အပိုပစ္စည်းဈေးနှုန်းပေါ် မူတည်၍ ကွဲပြားနိုင်ပါသည်။ စစ်ဆေးပြီးမှသာ အတိအကျသိရှိနိုင်ပါသည်။</p>
                         </div>
                     </div>
                 </div>
@@ -484,8 +524,8 @@
         <div id="about-page" class="page-section">
             <div class="bg-mawDark text-white py-16">
                 <div class="max-w-7xl mx-auto px-4 text-center">
-                    <h1 class="text-4xl font-bold mb-4 fade-up">Move Active Way GROUP အကြောင်း</h1>
-                    <p class="text-gray-300 fade-up">အရည်အသွေး၊ စေတနာ၊ ဝန်ဆောင်မှု</p>
+                    <h1 class="text-4xl font-bold mb-4">MAW GROUP အကြောင်း အကျဉ်းချုပ်</h1>
+                    <p class="text-gray-300">"Move Active Way" - တက်ကြွစွာ ရှေ့ဆက်နေသော လမ်းကြောင်း</p>
                 </div>
             </div>
 
@@ -493,31 +533,36 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex flex-col md:flex-row items-center gap-12">
                         <div class="md:w-1/2 fade-up">
-                            <div class="relative">
-                                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Office" class="rounded-lg shadow-2xl">
-                                <div class="absolute -bottom-6 -right-6 bg-mawBlue text-white p-6 rounded-lg hidden md:block">
-                                    <p class="text-4xl font-bold">10+</p>
-                                    <p class="text-sm">နှစ်ပေါင်းများစွာ<br>အတွေ့အကြုံ</p>
+                            <div class="relative image-container">
+                                <!-- Placeholder Image for About Section -->
+                                <img src="https://placehold.co/800x500/1e40af/ffffff?text=MAW+Repair+Technicians" 
+                                     alt="" 
+                                     class="rounded-lg shadow-2xl w-full h-full object-cover"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e40af/ffffff?text=Image+Not+Found';">
+                                
+                                <div class="absolute -bottom-6 -right-6 bg-mawBlue text-white p-6 rounded-lg hidden md:block shadow-xl">
+                                    <p class="text-4xl font-bold">500+</p>
+                                    <p class="text-sm">အောင်မြင်စွာ ပြုပြင်ပြီး<br>ကွန်ပြူတာ အရေအတွက်</p>
                                 </div>
                             </div>
                         </div>
                         <div class="md:w-1/2 fade-up">
-                            <h2 class="text-3xl font-bold text-mawDark mb-6">ကျွန်ုပ်တို့၏ ရည်မှန်းချက်</h2>
+                            <h2 class="text-3xl font-bold text-mawDark mb-6">ကျွန်ုပ်တို့၏ ရပ်တည်ချက်</h2>
                             <p class="text-gray-600 mb-6 leading-relaxed">
-                                MAW (Move Active Way Group) သည် ရန်ကုန်မြို့တွင် စတင်တည်ထောင်ခဲ့ပြီး၊ သုံးစွဲသူမိဘပြည်သူများ၏ စာရွက်စာတမ်းဆိုင်ရာ လိုအပ်ချက်များကို တစ်နေရာတည်းတွင် ပြီးပြည့်စုံစွာ ဝန်ဆောင်မှုပေးရန် ရည်ရွယ်ပါသည်။
+                                MAW Group ကို ပဆေးလာ၌ စတင်တည်ထောင်ခဲ့ပါသည်။ စတင်ချိန်မှစ၍ အရည်အသွေးမြင့် မိတ္တူလုပ်ငန်းများနှင့် ယုံကြည်စိတ်ချရသော ကွန်ပြူတာ၊ ပရင်တာ ပြုပြင်ရေးလုပ်ငန်းများကို အဓိကထား၍ ဝန်ဆောင်မှုပေးခဲ့ပါသည်။
                             </p>
                             <p class="text-gray-600 mb-6 leading-relaxed">
-                                ခေတ်မီစက်ကိရိယာများ၊ ကျွမ်းကျင်သော ဝန်ထမ်းများနှင့်အတူ လူကြီးမင်းတို့၏ အလုပ်များကို တိကျမှန်ကန်စွာ ဆောင်ရွက်ပေးခြင်းသည် ကျွန်ုပ်တို့၏ အဓိက တာဝန်ဖြစ်သည်။
+                                ကျွန်ုပ်တို့သည် စာရွက်စာတမ်းလုပ်ငန်းများ အဆင်ပြေစေရန်သာမက၊ သင်၏ ရုံးလုပ်ငန်းသုံး စက်ပစ္စည်းများ (IT Equipment) များ ကောင်းမွန်စွာ လည်ပတ်နိုင်ရေးအတွက်ပါ နည်းပညာအကူအညီများ ပေးအပ်ရန် အသင့်ရှိနေပါသည်။ ကျွန်ုပ်တို့၏ ရည်မှန်းချက်မှာ ဝန်ဆောင်မှု အရည်အသွေးနှင့် စိတ်ကျေနပ်မှုကို အမြဲတမ်း ဦးစားပေးရန် ဖြစ်သည်။
                             </p>
                             
                             <div class="grid grid-cols-2 gap-4 mt-8">
                                 <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
-                                    <h4 class="font-bold text-mawBlue mb-2">Vision</h4>
-                                    <p class="text-sm text-gray-500">ထိပ်တန်း ဝန်ဆောင်မှုလုပ်ငန်းဖြစ်လာရန်</p>
+                                    <h4 class="font-bold text-mawBlue mb-2 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4"></i> ရည်မှန်းချက်</h4>
+                                    <p class="text-sm text-gray-500">နည်းပညာနှင့် စာရွက်စာတမ်းဆိုင်ရာ အားကိုးရဆုံး ဝန်ဆောင်မှုအဖြစ် ရပ်တည်ရန်</p>
                                 </div>
                                 <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
-                                    <h4 class="font-bold text-mawRed mb-2">Mission</h4>
-                                    <p class="text-sm text-gray-500">Customer တိုင်း စိတ်ကျေနပ်မှုရရှိစေရန်</p>
+                                    <h4 class="font-bold text-mawRed mb-2 flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4"></i> ကတိကဝတ်</h4>
+                                    <p class="text-sm text-gray-500">ဈေးနှုန်းသင့်တင့်ပြီး ပြုပြင်မှုတိုင်းကို အာမခံကာလဖြင့် တာဝန်ယူပေးခြင်း</p>
                                 </div>
                             </div>
                         </div>
@@ -533,14 +578,14 @@
             <section class="py-16 bg-gray-50">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center mb-12">
-                        <h2 class="text-3xl font-bold text-mawDark fade-up">ဆက်သွယ်ရန်</h2>
-                        <p class="text-gray-600 mt-4 fade-up">မေးမြန်းလိုသည်များရှိပါက အချိန်မရွေး ဆက်သွယ်နိုင်ပါသည်။</p>
+                        <h2 class="text-3xl font-bold text-mawDark">ကျွန်ုပ်တို့ထံ ဆက်သွယ်ရန်</h2>
+                        <p class="text-gray-600 mt-4">မေးမြန်းလိုသည်များ သို့မဟုတ် ပြုပြင်ရန်လိုအပ်ပါက ဤနေရာမှတစ်ဆင့် စာပို့နိုင်ပါသည်။</p>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <!-- Contact Info Card -->
                         <div class="bg-white rounded-xl shadow-lg p-8 fade-up">
-                            <h3 class="text-2xl font-bold mb-6 text-mawDark">ဆိုင်လိပ်စာ</h3>
+                            <h3 class="text-2xl font-bold mb-6 text-mawDark">ဆိုင်အချက်အလက်</h3>
                             
                             <div class="space-y-6">
                                 <div class="flex items-start gap-4">
@@ -548,9 +593,9 @@
                                         <i data-lucide="map-pin" class="w-6 h-6"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-lg">တည်နေရာ</h4>
-                                        <p class="text-gray-600">အမှတ် (၁၂၃)၊ ဗိုလ်ချုပ်အောင်ဆန်းလမ်း၊ ပန်းဘဲတန်းမြို့နယ်၊ ရန်ကုန်မြို့။</p>
-                                        <p class="text-sm text-gray-400 mt-1">(xxx ကျောင်းရှေ့)</p>
+                                        <h4 class="font-bold text-lg">လိပ်စာ</h4>
+                                        <p class="text-gray-600">၊လွိုင်ကော် - တောင်ငူလမ်း၊ ပဆေးလာကုန်ဈေးတန်း၊ ဒီမော့ဆိုအနောက်ဖက်ခြမ်း။</p>
+                                        <p class="text-sm text-gray-400 mt-1"> အဝေးပြေးလမ်းမကြီး နံဘေး</p>
                                     </div>
                                 </div>
 
@@ -559,36 +604,26 @@
                                         <i data-lucide="phone" class="w-6 h-6"></i>
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-lg">ဖုန်းနံပါတ်များ</h4>
-                                        <p class="text-gray-600 font-mono text-lg">09-123 456 789</p>
-                                        <p class="text-gray-600 font-mono text-lg">09-987 654 321</p>
+                                        <h4 class="font-bold text-lg">ဖုန်းနံပါတ်များ (Call/Viber)</h4>
+                                        <p class="text-gray-600 font-mono text-lg">09-783 456 789 (မိတ္တူ)</p>
+                                        <p class="text-gray-600 font-mono text-lg">09-670 899 435 (ပြုပြင်ရေး)</p>
                                     </div>
                                 </div>
 
                                 <div class="flex items-start gap-4">
-                                    <div class="bg-green-100 p-3 rounded-full text-green-600">
+                                    <div class="bg-green-100 p-3 rounded-full text-mawGreen">
                                         <i data-lucide="clock" class="w-6 h-6"></i>
                                     </div>
                                     <div>
                                         <h4 class="font-bold text-lg">ဆိုင်ဖွင့်ချိန်</h4>
                                         <div class="flex justify-between w-48 text-gray-600">
                                             <span>Mon - Sat:</span>
-                                            <span>9:00 AM - 8:00 PM</span>
+                                            <span>9:00 AM - 5:00 PM</span>
                                         </div>
                                         <div class="flex justify-between w-48 text-red-500">
                                             <span>Sunday:</span>
-                                            <span>Closed</span>
+                                            <span>ပိတ်သည်</span>
                                         </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-start gap-4">
-                                    <div class="bg-purple-100 p-3 rounded-full text-purple-600">
-                                        <i data-lucide="mail" class="w-6 h-6"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-lg">Email</h4>
-                                        <p class="text-gray-600">maw.photocopy@gmail.com</p>
                                     </div>
                                 </div>
                             </div>
@@ -596,12 +631,12 @@
 
                         <!-- Message Form -->
                         <div class="bg-white rounded-xl shadow-lg p-8 fade-up">
-                            <h3 class="text-2xl font-bold mb-6 text-mawDark">စာပို့ရန်</h3>
+                            <h3 class="text-2xl font-bold mb-6 text-mawDark">မေးမြန်းစာ ပေးပို့ရန်</h3>
                             <form id="contactForm" onsubmit="submitForm(event)">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                     <div>
                                         <label class="block text-gray-700 font-medium mb-2">အမည်</label>
-                                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-mawBlue bg-gray-50" placeholder="မောင်မောင်">
+                                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-mawBlue bg-gray-50" placeholder="သင့်အမည်">
                                     </div>
                                     <div>
                                         <label class="block text-gray-700 font-medium mb-2">ဖုန်းနံပါတ်</label>
@@ -612,16 +647,17 @@
                                 <div class="mb-4">
                                     <label class="block text-gray-700 font-medium mb-2">ဝန်ဆောင်မှု အမျိုးအစား</label>
                                     <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-mawBlue bg-gray-50">
-                                        <option>မိတ္တူကူးရန်</option>
-                                        <option>စာစီစာရိုက်</option>
-                                        <option>Vinyl ဒီဇိုင်း</option>
-                                        <option>အခြား</option>
+                                        <option>--- ရွေးပါ ---</option>
+                                        <option>ကွန်ပြူတာ ပြုပြင်ရန်</option>
+                                        <option>ပရင်တာ ပြုပြင်ရန်</option>
+                                        <option>မိတ္တူကူးခြင်း/စာစီစာရိုက်</option>
+                                        <option>အခြား မေးမြန်းရန်</option>
                                     </select>
                                 </div>
 
                                 <div class="mb-6">
-                                    <label class="block text-gray-700 font-medium mb-2">အကြောင်းအရာ</label>
-                                    <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-mawBlue bg-gray-50" placeholder="အသေးစိတ် ရေးသားရန်..."></textarea>
+                                    <label class="block text-gray-700 font-medium mb-2">အသေးစိတ် အကြောင်းအရာ</label>
+                                    <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-mawBlue bg-gray-50" placeholder="ကွန်ပြူတာ ဘာဖြစ်တာလဲ / မိတ္တူဘယ်လောက်လိုလဲ စသည်ဖြင့် ရေးသားပါ"></textarea>
                                 </div>
 
                                 <button type="submit" class="w-full bg-mawDark hover:bg-gray-800 text-white font-bold py-3 rounded-lg transition duration-300 flex justify-center items-center gap-2">
@@ -655,12 +691,8 @@
                         <span class="font-bold text-2xl">Move Active Way</span>
                     </div>
                     <p class="text-gray-400 mb-6 max-w-sm">
-                        လူကြီးမင်းတို့၏ လုပ်ငန်းအောင်မြင်မှုအတွက် အကောင်းဆုံးသော မိတ်ဖက်အဖြစ် ရပ်တည်လျက်ရှိပါသည်။
+                        MAW Group သည် မိတ္တူလုပ်ငန်းနှင့် နည်းပညာပြုပြင်ရေးလုပ်ငန်းများအတွက် အထူးပြုပါသည်။ အရည်အသွေးကို ဦးစားပေးပါသည်။
                     </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="bg-gray-700 hover:bg-blue-600 p-2 rounded-full transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                        <a href="#" class="bg-gray-700 hover:bg-sky-500 p-2 rounded-full transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                    </div>
                 </div>
 
                 <!-- Links -->
@@ -679,20 +711,20 @@
                     <h4 class="font-bold text-lg mb-4 text-gray-200">ဆက်သွယ်ရန်</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> 09-123456789</li>
-                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> info@mawgroup.com</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> maw.support@gmail.com</li>
                         <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Yangon, Myanmar</li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
-                &copy; 2024 Move Active Way Group. All rights reserved.
+                &copy; 2024 Move Active Way Group. All rights reserved. | Website by MAW IT Team
             </div>
         </div>
     </footer>
 
     <!-- **************************************************************************
-       JAVASCRIPT (script.js အဖြစ် သီးသန့်ခွဲထုတ်နိုင်သည်)
+       JAVASCRIPT 
        ************************************************************************** -->
     <script>
         // Initialize Lucide Icons
@@ -738,17 +770,33 @@
             e.preventDefault();
             
             // Show loading state (simulated)
-            const btn = e.target.querySelector('button[type="submit"]');
+            const btn = e.target.querySelector('button');
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i data-lucide="loader" class="animate-spin w-4 h-4"></i> ပေးပို့နေပါသည်...';
             lucide.createIcons();
-
+            
+            // Since we cannot use alert(), let's use a temporary div message (requires adding a message element to the HTML)
+            // For now, using a simple console log and button text change as required by the instruction.
+            
             setTimeout(() => {
-                // In a real application, you would send data to a server here.
-                alert('ကျေးဇူးတင်ပါသည်။ သင့်စာကို လက်ခံရရှိပါသည်။ မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။');
-                e.target.reset();
-                btn.innerHTML = originalText;
+                console.log('Form submitted successfully!');
+                
+                // Temporary button feedback
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> အောင်မြင်စွာ ပေးပို့ပြီးပါပြီ';
+                btn.classList.add('bg-mawGreen', 'hover:bg-mawGreen');
+                btn.classList.remove('bg-mawDark', 'hover:bg-gray-800');
                 lucide.createIcons();
+
+                e.target.reset();
+
+                setTimeout(() => {
+                    // Reset button after 3 seconds
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-mawGreen', 'hover:bg-mawGreen');
+                    btn.classList.add('bg-mawDark', 'hover:bg-gray-800');
+                    lucide.createIcons();
+                }, 3000);
+
             }, 1500);
         }
 
@@ -771,8 +819,6 @@
 
         // Run animations on load
         document.addEventListener('DOMContentLoaded', () => {
-            // Set initial page to home and run animations
-            navigateTo('home');
             triggerScrollAnimations();
         });
 
